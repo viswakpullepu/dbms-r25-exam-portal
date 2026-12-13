@@ -367,7 +367,7 @@
     let activeType = 'all';
     let searchQuery = '';
     let cavemanMode = false;
-    const STORAGE_KEY = 'java_r25_revised_v1';
+    const STORAGE_KEY = 'dbms_r25_revised_v1';
     let revised = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
 
     function escHtml(s) {
@@ -593,13 +593,16 @@
       let html = '';
 
       const pyqKeywords = [
-        'platform-independent', 'platform independence', 'jdk', 'jre', 'jvm', 'type casting', 'type conversion',
-        'garbage collect', 'constructor', 'command line', 'command-line', 'stringbuffer', 'dynamic method dispatch',
-        'finally', 'throwable', 'start()', 'thread priorit', 'bounded type', 'generics', 'avl', 'b-tree',
-        'collection framework', 'iterator', 'principles of object-oriented', 'features of java', 'buzzwords',
-        'structure of a java', 'inheritance', 'static', 'nested class', 'stringtokenizer', 'polymorphism',
-        'interface', 'abstract class', 'package', 'user-defined', 'file', 'runnable', 'synchroniz',
-        'producer', 'wait()', 'red-black', 'arraylist', 'hashmap', 'treeset', 'comparator'
+        'data independence', 'weak entity', 'super key', 'candidate key', 'generalization', 'specialization',
+        'file based', 'abstraction', 'er diagram', 'aggregation',
+        'relational algebra', 'relational calculus', 'referential integrity', 'view', 'join', 'outer join',
+        'nested quer', 'correlated', 'set operation', 'integrity constraint',
+        'functional dependency', 'bcnf', '3nf', 'third normal', '4nf', 'fourth normal', '5nf',
+        'lossless', 'dependency preservation', 'armstrong', 'canonical cover', 'anomalies', 'trigger', 'cursor',
+        'acid', 'serializab', 'precedence graph', 'two-phase locking', '2pl', 'deadlock', 'cascadeless',
+        'timestamp', 'validation-based', 'multiple granularity', 'state transition',
+        'b+ tree', 'b+tree', 'isam', 'extendable hashing', 'linear hashing', 'log-based', 'deferred',
+        'immediate', 'checkpoint', 'shadow paging', 'query optimization', 'primary index', 'secondary index'
       ];
 
       data.forEach((u, uIdx) => {
