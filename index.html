@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Management Systems (R25) — Exam Revision Portal</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --border: #111111;
+      --border-soft: #d4d4d8;
+      --muted: #52525b;
+      --surface: #fafafa;
+      --surface-alt: #f4f4f5;
+      --code-bg: #f4f4f5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      padding: 20px 16px 64px;
+      max-width: 980px;
+      margin: 0 auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      border-bottom: 3px solid var(--border);
+      padding: 8px 0 18px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 5px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .status-pill {
+      background: #111111;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.03em;
+    }
+
+    .progress-pill {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box:focus {
+      box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.15);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--border); }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .unit-header {
+      margin: 26px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 16px 0 8px;
+    }
+
+    .q-card {
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--border);
+      background: var(--surface);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 3px;
+    }
+
+    .q-card.done {
+      opacity: 0.6;
+      background: var(--surface-alt);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .q-badge {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      border: 1px solid var(--border-soft);
+      padding: 2px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+      color: var(--muted);
+      background: var(--bg);
+    }
+
+    .q-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .q-answer {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: #27272a;
+    }
+
+    .q-answer ul {
+      padding-left: 18px;
+      margin: 4px 0;
+    }
+
+    .q-answer li { margin-bottom: 3px; }
+
+    .q-answer pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border-soft);
+      padding: 10px 12px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin: 8px 0;
+    }
+
+    .q-answer code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--code-bg);
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 12.5px;
+    }
+
+    .q-answer pre code {
+      background: none;
+      padding: 0;
+    }
+
+    .q-answer table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 12.5px;
+    }
+
+    .q-answer th, .q-answer td {
+      border: 1px solid var(--border-soft);
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .q-answer th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 0;
+      font-size: 14px;
+    }
+
+    .caveman-toggle {
+      padding: 8px 14px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      border-radius: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .caveman-toggle.active {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .cave-box {
+      margin-top: 8px;
+      padding: 12px;
+      border: 1.5px dashed var(--border);
+      background: var(--bg);
+      border-radius: 4px;
+    }
+
+    .cave-speak {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .cave-widget {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      border-radius: 4px;
+    }
+
+    .cave-btn {
+      padding: 5px 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+
+    .cave-btn:hover {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .cave-output {
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 6px 8px;
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 3px;
+    }
+
+    @media print {
+      .controls, .tabs, .q-check { display: none; }
+      .q-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Database Management Systems (DBMS)</h1>
+      <div class="subtitle">JNTUH R25 — Complete Exam Revision Portal (185 Questions: 110 Short + 75 Essay)</div>
+    </div>
+    <div class="header-meta">
+      <div class="status-pill">BLACK &amp; WHITE // EXAM MODE</div>
+      <div class="progress-pill" id="progressPill">0 / 185 Revised</div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="Search any topic, keyword, or question (e.g., JVM, AVL, synchronized, super)..." />
+    <button id="cavemanBtn" class="caveman-toggle" onclick="toggleCaveman()">🪨 Caveman Mode: OFF</button>
+  </div>
+
+  <div class="tabs" id="unitTabs"></div>
+  <div class="tabs" id="typeTabs">
+    <button class="tab-btn active" data-type="all">All Types</button>
+    <button class="tab-btn" data-type="short">Short Answers (2M)</button>
+    <button class="tab-btn" data-type="essay">Essay / Program (5–10M)</button>
+  </div>
+
+  <main id="content"></main>
+
+  <script src="data.js"></script>
+  <script>
+    const data = window.DBMS_DATA || [];
+    let activeUnit = 'all';
+    let activeType = 'all';
+    let searchQuery = '';
+    let cavemanMode = false;
+    const STORAGE_KEY = 'java_r25_revised_v1';
+    let revised = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+    function escHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function mdToHtml(md) {
+      const codeBlocks = [];
+      md = md.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push(`<pre><code>${escHtml(code.trimEnd())}</code></pre>`);
+        return `@@CODE_${idx}@@`;
+      });
+
+      const lines = md.split('\n');
+      let html = '';
+      let inUl = false;
+      let inTable = false;
+
+      for (let i = 0; i < lines.length; i++) {
+        let line = lines[i].trim();
+        if (!line) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (inTable) { html += '</table>'; inTable = false; }
+          continue;
+        }
+        if (line.startsWith('@@CODE_')) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (inTable) { html += '</table>'; inTable = false; }
+          html += line;
+          continue;
+        }
+        if (line.startsWith('|')) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (/^\|[\s:-]+\|/.test(line.replace(/[^|:\-\s]/g, ''))) continue;
+          const cells = line.split('|').slice(1, -1).map(c => c.trim());
+          if (!inTable) {
+            html += '<table><tr>' + cells.map(c => `<th>${inlineMd(c)}</th>`).join('') + '</tr>';
+            inTable = true;
+          } else {
+            html += '<tr>' + cells.map(c => `<td>${inlineMd(c)}</td>`).join('') + '</tr>';
+          }
+          continue;
+        }
+        if (inTable) { html += '</table>'; inTable = false; }
+
+        if (line.startsWith('- ')) {
+          if (!inUl) { html += '<ul>'; inUl = true; }
+          html += `<li>${inlineMd(line.slice(2))}</li>`;
+        } else {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          html += `<p>${inlineMd(line)}</p>`;
+        }
+      }
+      if (inUl) html += '</ul>';
+      if (inTable) html += '</table>';
+
+      codeBlocks.forEach((blk, idx) => {
+        html = html.replace(`@@CODE_${idx}@@`, blk);
+      });
+      return html;
+    }
+
+    function inlineMd(s) {
+      return escHtml(s)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    }
+
+    function updateProgress() {
+      const total = data.reduce((acc, u) => acc + u.short.length + u.essay.length, 0);
+      document.getElementById('progressPill').textContent = `${revised.size} / ${total} Revised`;
+    }
+
+    function renderUnitTabs() {
+      const container = document.getElementById('unitTabs');
+      let html = `<button class="tab-btn ${activeUnit === 'all' ? 'active' : ''}" data-unit="all">All Units</button>`;
+      html += `<button class="tab-btn ${activeUnit === 'pyq' ? 'active' : ''}" data-unit="pyq">⭐ PYQ (Common)</button>`;
+      data.forEach((u, idx) => {
+        const shortName = u.title.split(':')[0];
+        html += `<button class="tab-btn ${activeUnit === String(idx) ? 'active' : ''}" data-unit="${idx}">${shortName}</button>`;
+      });
+      container.innerHTML = html;
+      container.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeUnit = btn.dataset.unit;
+          window.toggleCaveman = function() {
+      cavemanMode = !cavemanMode;
+      const btn = document.getElementById('cavemanBtn');
+      btn.classList.toggle('active', cavemanMode);
+      btn.textContent = cavemanMode ? '🪨 Caveman Mode: ON' : '🪨 Caveman Mode: OFF';
+      document.querySelector('.status-pill').textContent = cavemanMode
+        ? 'OOGA BOOGA // CAVEMAN MODE'
+        : 'BLACK & WHITE // EXAM MODE';
+      render();
+    };
+
+    function toCavemanText(q, a) {
+      let clean = a
+        .replace(/```[\s\S]*?```/g, '')
+        .replace(/\|.*\|/g, '')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/^- /gm, '• ')
+        .replace(/\bis\b/gi, 'be')
+        .replace(/\bare\b/gi, 'be')
+        .replace(/\bautomatically\b/gi, 'by magic')
+        .replace(/\bexecutes?\b/gi, 'runs')
+        .replace(/\bprevents?\b/gi, 'stops')
+        .replace(/\bcollection\b/gi, 'big basket')
+        .replace(/\bmemory\b/gi, 'cave brain')
+        .replace(/\bobject\b/gi, 'real rock')
+        .replace(/\bclass\b/gi, 'rock blueprint')
+        .replace(/\bmethod\b/gi, 'action')
+        .replace(/\bexception\b/gi, 'uh-oh oopsie')
+        .replace(/\bthread\b/gi, 'mini-Grug')
+        .trim();
+      const lines = clean.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 4);
+      return `<strong>🪨 Grug say:</strong><br/>` + lines.join('<br/>');
+    }
+
+    function getCavemanWidget(q, id) {
+      const ql = q.toLowerCase();
+      if (ql.includes('class') || ql.includes('object') || ql.includes('constructor')) {
+        return `
+          <div class="cave-widget">
+            <div><strong>🔨 Interactive Rock Maker:</strong> Blueprint = Class. Click to make real rock (Object)!</div>
+            <button class="cave-btn" onclick="spawnRock('${id}')">+ Hammer New Rock (new)</button>
+            <div class="cave-output" id="out-${id}">Rocks in cave: 0</div>
+          </div>`;
+      }
+      if (ql.includes('jvm') || ql.includes('platform') || ql.includes('jdk')) {
+        return `
+          <div class="cave-widget">
+            <svg width="100%" height="58" viewBox="0 0 420 58">
+              <rect x="4" y="10" width="95" height="36" fill="#fff" stroke="#111" stroke-width="1.5" rx="3"/>
+              <text x="51" y="32" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">.java (Stone)</text>
+              <line x1="99" y1="28" x2="135" y2="28" stroke="#111" stroke-width="1.5"/>
+              <rect x="135" y="10" width="110" height="36" fill="#fff" stroke="#111" stroke-width="1.5" rx="3"/>
+              <text x="190" y="32" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">.class (Bytecode)</text>
+              <line x1="245" y1="28" x2="281" y2="28" stroke="#111" stroke-width="1.5"/>
+              <rect x="281" y="10" width="130" height="36" fill="#111" stroke="#111" stroke-width="1.5" rx="3"/>
+              <text x="346" y="32" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">JVM (Any Cave!)</text>
+            </svg>
+          </div>`;
+      }
+      if (ql.includes('try') || ql.includes('exception') || ql.includes('finally') || ql.includes('throw')) {
+        return `
+          <div class="cave-widget">
+            <div><strong>🏹 Interactive Spear Throw (try-catch-finally):</strong></div>
+            <button class="cave-btn" onclick="trySpear('${id}', true)">Throw Good Spear</button>
+            <button class="cave-btn" onclick="trySpear('${id}', false)">Throw Broken Spear</button>
+            <div class="cave-output" id="out-${id}">Waiting for Grug...</div>
+          </div>`;
+      }
+      if (ql.includes('thread') || ql.includes('synchroniz') || ql.includes('deadlock')) {
+        return `
+          <div class="cave-widget">
+            <div><strong>🏃 Two Mini-Grugs Hunting:</strong></div>
+            <button class="cave-btn" onclick="runGrugs('${id}')">Start Both Mini-Grugs!</button>
+            <div class="cave-output" id="out-${id}">Mini-Grug 1: [     ] | Mini-Grug 2: [     ]</div>
+          </div>`;
+      }
+      if (ql.includes('avl') || ql.includes('red-black') || ql.includes('b-tree') || ql.includes('tree')) {
+        return `
+          <div class="cave-widget">
+            <svg width="100%" height="76" viewBox="0 0 260 76">
+              <line x1="130" y1="18" x2="70" y2="54" stroke="#111" stroke-width="1.5"/>
+              <line x1="130" y1="18" x2="190" y2="54" stroke="#111" stroke-width="1.5"/>
+              <circle cx="130" cy="18" r="14" fill="#111"/>
+              <text x="130" y="22" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">20</text>
+              <circle cx="70" cy="54" r="14" fill="#fff" stroke="#111" stroke-width="1.5"/>
+              <text x="70" y="58" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">10</text>
+              <circle cx="190" cy="54" r="14" fill="#fff" stroke="#111" stroke-width="1.5"/>
+              <text x="190" y="58" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">30</text>
+            </svg>
+            <div style="font-size:11.5px;color:#52525b;">Balanced Tree = Left &amp; Right branches stay same height. Fast hunt!</div>
+          </div>`;
+      }
+      return '';
+    }
+
+    function renderCaveman(item, id) {
+      return `<div class="cave-box"><div class="cave-speak">${toCavemanText(item.q, item.a)}</div>${getCavemanWidget(item.q, id)}</div>`;
+    }
+
+    const rockCounts = {};
+    window.spawnRock = function(id) {
+      rockCounts[id] = (rockCounts[id] || 0) + 1;
+      document.getElementById('out-' + id).textContent = `Rocks in cave: ${rockCounts[id]} ` + '🪨'.repeat(Math.min(rockCounts[id], 8));
+    };
+
+    window.trySpear = function(id, ok) {
+      const el = document.getElementById('out-' + id);
+      if (ok) {
+        el.innerHTML = '✅ <b>try:</b> Spear hit mammoth! <br/>🧹 <b>finally:</b> Grug clean cave (always runs!)';
+      } else {
+        el.innerHTML = '💥 <b>catch:</b> Spear broke! Uh-oh oopsie caught! <br/>🧹 <b>finally:</b> Grug clean cave (always runs!)';
+      }
+    };
+
+    window.runGrugs = function(id) {
+      const el = document.getElementById('out-' + id);
+      let step = 0;
+      const timer = setInterval(() => {
+        step++;
+        const bar = '█'.repeat(step) + ' '.repeat(5 - step);
+        el.textContent = `Mini-Grug 1: [${bar}] | Mini-Grug 2: [${bar}]`;
+        if (step >= 5) clearInterval(timer);
+      }, 220);
+    };
+
+    renderUnitTabs();
+          render();
+        });
+      });
+    }
+
+    function render() {
+      const main = document.getElementById('content');
+      const q = searchQuery.toLowerCase();
+      let html = '';
+
+      const pyqKeywords = [
+        'platform-independent', 'platform independence', 'jdk', 'jre', 'jvm', 'type casting', 'type conversion',
+        'garbage collect', 'constructor', 'command line', 'command-line', 'stringbuffer', 'dynamic method dispatch',
+        'finally', 'throwable', 'start()', 'thread priorit', 'bounded type', 'generics', 'avl', 'b-tree',
+        'collection framework', 'iterator', 'principles of object-oriented', 'features of java', 'buzzwords',
+        'structure of a java', 'inheritance', 'static', 'nested class', 'stringtokenizer', 'polymorphism',
+        'interface', 'abstract class', 'package', 'user-defined', 'file', 'runnable', 'synchroniz',
+        'producer', 'wait()', 'red-black', 'arraylist', 'hashmap', 'treeset', 'comparator'
+      ];
+
+      data.forEach((u, uIdx) => {
+        if (activeUnit !== 'all' && activeUnit !== 'pyq' && activeUnit !== String(uIdx)) return;
+
+        const matchPyq = (item) => {
+          if (activeUnit !== 'pyq') return true;
+          const qt = item.q.toLowerCase();
+          return pyqKeywords.some(kw => qt.includes(kw));
+        };
+
+        const shortList = (activeType === 'all' || activeType === 'short')
+          ? u.short.filter(item => matchPyq(item) && (!q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q)))
+          : [];
+        const essayList = (activeType === 'all' || activeType === 'essay')
+          ? u.essay.filter(item => matchPyq(item) && (!q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q)))
+          : [];
+
+        if (!shortList.length && !essayList.length) return;
+
+        html += `<h2 class="unit-header">${escHtml(u.title)}</h2>`;
+
+        if (shortList.length) {
+          html += `<div class="section-label">Short Answer Questions (${shortList.length})</div>`;
+          shortList.forEach(item => {
+            const id = `u${uIdx}-s-${item.num}`;
+            const isDone = revised.has(id);
+            html += `
+              <div class="q-card ${isDone ? 'done' : ''}" data-id="${id}">
+                <div class="q-top">
+                  <div class="q-title">${item.num}. ${escHtml(item.q)}</div>
+                  <label class="q-check">
+                    <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDone('${id}', this)" />
+                    Revised
+                  </label>
+                </div>
+                <div class="q-answer">${cavemanMode ? renderCaveman(item, id) : mdToHtml(item.a)}</div>
+              </div>`;
+          });
+        }
+
+        if (essayList.length) {
+          html += `<div class="section-label">Essay / Program-Based Questions (${essayList.length})</div>`;
+          essayList.forEach(item => {
+            const id = `u${uIdx}-e-${item.num}`;
+            const isDone = revised.has(id);
+            html += `
+              <div class="q-card ${isDone ? 'done' : ''}" data-id="${id}">
+                <div class="q-top">
+                  <div class="q-title">${item.num}. ${escHtml(item.q)}</div>
+                  <label class="q-check">
+                    <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDone('${id}', this)" />
+                    Revised
+                  </label>
+                </div>
+                <div class="q-answer">${cavemanMode ? renderCaveman(item, id) : mdToHtml(item.a)}</div>
+              </div>`;
+          });
+        }
+      });
+
+      main.innerHTML = html || '<div class="empty">No matching questions found.</div>';
+      updateProgress();
+    }
+
+    window.toggleDone = function(id, el) {
+      if (el.checked) revised.add(id);
+      else revised.delete(id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...revised]));
+      el.closest('.q-card').classList.toggle('done', el.checked);
+      updateProgress();
+    };
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    document.getElementById('typeTabs').querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeType = btn.dataset.type;
+        document.getElementById('typeTabs').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render();
+      });
+    });
+
+    window.toggleCaveman = function() {
+      cavemanMode = !cavemanMode;
+      const btn = document.getElementById('cavemanBtn');
+      btn.classList.toggle('active', cavemanMode);
+      btn.textContent = cavemanMode ? '🪨 Caveman Mode: ON' : '🪨 Caveman Mode: OFF';
+      document.querySelector('.status-pill').textContent = cavemanMode
+        ? 'OOGA BOOGA // CAVEMAN MODE'
+        : 'BLACK & WHITE // EXAM MODE';
+      render();
+    };
+
+    function toCavemanText(q, a) {
+      let clean = a
+        .replace(/```[\s\S]*?```/g, '')
+        .replace(/\|.*\|/g, '')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/^- /gm, '• ')
+        .replace(/\bis\b/gi, 'be')
+        .replace(/\bare\b/gi, 'be')
+        .replace(/\bautomatically\b/gi, 'by magic')
+        .replace(/\bexecutes?\b/gi, 'runs')
+        .replace(/\bprevents?\b/gi, 'stops')
+        .replace(/\bcollection\b/gi, 'big basket')
+        .replace(/\bmemory\b/gi, 'cave brain')
+        .replace(/\bobject\b/gi, 'real rock')
+        .replace(/\bclass\b/gi, 'rock blueprint')
+        .replace(/\bmethod\b/gi, 'action')
+        .replace(/\bexception\b/gi, 'uh-oh oopsie')
+        .replace(/\bthread\b/gi, 'mini-Grug')
+        .trim();
+      const lines = clean.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 4);
+      return `<strong>🪨 Grug say:</strong><br/>` + lines.join('<br/>');
+    }
+
+    function getCavemanWidget(q, id) {
+      const ql = q.toLowerCase();
+      if (ql.includes('class') || ql.includes('object') || ql.includes('constructor')) {
+        return `
+          <div class="cave-widget">
+            <div><strong>🔨 Interactive Rock Maker:</strong> Blueprint = Class. Click to make real rock (Object)!</div>
+            <button class="cave-btn" onclick="spawnRock('${id}')">+ Hammer New Rock (new)</button>
+            <div class="cave-output" id="out-${id}">Rocks in cave: 0</div>
+          </div>`;
+      }
+      if (ql.includes('jvm') || ql.includes('platform') || ql.includes('jdk')) {
+        return `
+          <div class="cave-widget">
+            <svg width="100%" height="58" viewBox="0 0 420 58">
+              <rect x="4" y="10" width="95" height="36" fill="#fff" stroke="#111" stroke-width="1.5" rx="3"/>
+              <text x="51" y="32" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">.java (Stone)</text>
+              <line x1="99" y1="28" x2="135" y2="28" stroke="#111" stroke-width="1.5"/>
+              <rect x="135" y="10" width="110" height="36" fill="#fff" stroke="#111" stroke-width="1.5" rx="3"/>
+              <text x="190" y="32" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">.class (Bytecode)</text>
+              <line x1="245" y1="28" x2="281" y2="28" stroke="#111" stroke-width="1.5"/>
+              <rect x="281" y="10" width="130" height="36" fill="#111" stroke="#111" stroke-width="1.5" rx="3"/>
+              <text x="346" y="32" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">JVM (Any Cave!)</text>
+            </svg>
+          </div>`;
+      }
+      if (ql.includes('try') || ql.includes('exception') || ql.includes('finally') || ql.includes('throw')) {
+        return `
+          <div class="cave-widget">
+            <div><strong>🏹 Interactive Spear Throw (try-catch-finally):</strong></div>
+            <button class="cave-btn" onclick="trySpear('${id}', true)">Throw Good Spear</button>
+            <button class="cave-btn" onclick="trySpear('${id}', false)">Throw Broken Spear</button>
+            <div class="cave-output" id="out-${id}">Waiting for Grug...</div>
+          </div>`;
+      }
+      if (ql.includes('thread') || ql.includes('synchroniz') || ql.includes('deadlock')) {
+        return `
+          <div class="cave-widget">
+            <div><strong>🏃 Two Mini-Grugs Hunting:</strong></div>
+            <button class="cave-btn" onclick="runGrugs('${id}')">Start Both Mini-Grugs!</button>
+            <div class="cave-output" id="out-${id}">Mini-Grug 1: [     ] | Mini-Grug 2: [     ]</div>
+          </div>`;
+      }
+      if (ql.includes('avl') || ql.includes('red-black') || ql.includes('b-tree') || ql.includes('tree')) {
+        return `
+          <div class="cave-widget">
+            <svg width="100%" height="76" viewBox="0 0 260 76">
+              <line x1="130" y1="18" x2="70" y2="54" stroke="#111" stroke-width="1.5"/>
+              <line x1="130" y1="18" x2="190" y2="54" stroke="#111" stroke-width="1.5"/>
+              <circle cx="130" cy="18" r="14" fill="#111"/>
+              <text x="130" y="22" font-size="11" font-weight="bold" text-anchor="middle" fill="#fff">20</text>
+              <circle cx="70" cy="54" r="14" fill="#fff" stroke="#111" stroke-width="1.5"/>
+              <text x="70" y="58" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">10</text>
+              <circle cx="190" cy="54" r="14" fill="#fff" stroke="#111" stroke-width="1.5"/>
+              <text x="190" y="58" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">30</text>
+            </svg>
+            <div style="font-size:11.5px;color:#52525b;">Balanced Tree = Left &amp; Right branches stay same height. Fast hunt!</div>
+          </div>`;
+      }
+      return '';
+    }
+
+    function renderCaveman(item, id) {
+      return `<div class="cave-box"><div class="cave-speak">${toCavemanText(item.q, item.a)}</div>${getCavemanWidget(item.q, id)}</div>`;
+    }
+
+    const rockCounts = {};
+    window.spawnRock = function(id) {
+      rockCounts[id] = (rockCounts[id] || 0) + 1;
+      document.getElementById('out-' + id).textContent = `Rocks in cave: ${rockCounts[id]} ` + '🪨'.repeat(Math.min(rockCounts[id], 8));
+    };
+
+    window.trySpear = function(id, ok) {
+      const el = document.getElementById('out-' + id);
+      if (ok) {
+        el.innerHTML = '✅ <b>try:</b> Spear hit mammoth! <br/>🧹 <b>finally:</b> Grug clean cave (always runs!)';
+      } else {
+        el.innerHTML = '💥 <b>catch:</b> Spear broke! Uh-oh oopsie caught! <br/>🧹 <b>finally:</b> Grug clean cave (always runs!)';
+      }
+    };
+
+    window.runGrugs = function(id) {
+      const el = document.getElementById('out-' + id);
+      let step = 0;
+      const timer = setInterval(() => {
+        step++;
+        const bar = '█'.repeat(step) + ' '.repeat(5 - step);
+        el.textContent = `Mini-Grug 1: [${bar}] | Mini-Grug 2: [${bar}]`;
+        if (step >= 5) clearInterval(timer);
+      }, 220);
+    };
+
+    renderUnitTabs();
+    render();
+  </script>
+</body>
+</html>
